@@ -1,0 +1,23 @@
+<div class="calendario">
+  <div class="cabecera">
+    <button class="flecha" (click)="mesAnterior()">&larr;</button>
+    <span class="titulo">{{ meses[mes()] }} {{ anio() }}</span>
+    <button class="flecha" (click)="mesSiguiente()">&rarr;</button>
+  </div>
+
+  <div class="dias">
+    @for (dia of diasSemana; track $index) {
+      <span class="dia-semana">{{ dia }}</span>
+    }
+    @for (dia of dias(); track $index) {
+      <button class="dia" [class.otro-mes]="esOtroMes(dia)" [class.elegido]="esElegido(dia)" (click)="elegirDia(dia)">
+        {{ dia.getDate() }}
+      </button>
+    }
+  </div>
+
+  <div class="botones-calendario">
+    <button class="cancelar" (click)="cancelar()">Cancel</button>
+    <button class="aplicar" (click)="pulsarAplicar()">Apply</button>
+  </div>
+</div>
