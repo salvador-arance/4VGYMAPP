@@ -1,1 +1,41 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --red: #d25b5b;
+  --gray: #d9d9d9;
+  --gray-dark: #6b6b6b;
+  --green: #2c7d3e;
+  --bg-light: #f4f4f4;
+  --nav-bg: #fdfafa;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: #000;
+}
+
+.icon-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--red);
+  cursor: pointer;
+  line-height: 0;
+  transition: transform 0.1s, opacity 0.1s;
+
+  &:hover:not(:disabled) {
+    transform: scale(1.1);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
