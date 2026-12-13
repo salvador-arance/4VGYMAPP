@@ -1,0 +1,26 @@
+nav {
+  display: flex;
+  height: 134px;
+  background: var(--nav-bg);
+}
+
+a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  border-top: 10px solid transparent;
+  color: var(--gray-dark);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 48px;
+
+  &.active {
+    border-top-color: var(--red);
+    color: var(--red);
+  }
+
+  &:hover:not(.active) {
+    background: #f6eeee;
+  }
+}
