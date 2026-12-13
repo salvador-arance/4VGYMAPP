@@ -1,0 +1,40 @@
+<svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 24 24" aria-hidden="true">
+  @switch (name()) {
+    @case ('trash') {
+      <path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zm3-9h1.5v8H9v-8zm4.5 0H15v8h-1.5v-8zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+    }
+    @case ('edit') {
+      <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+    }
+    @case ('plus') {
+      <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 3v18M3 12h18" />
+    }
+    @case ('prev') {
+      <path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M11 5l-7 7 7 7M20 5l-7 7 7 7" />
+    }
+    @case ('next') {
+      <path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M4 5l7 7-7 7M13 5l7 7-7 7" />
+    }
+    @case ('search') {
+      <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+    }
+    @case ('person') {
+      <circle fill="currentColor" cx="12" cy="7.5" r="5" />
+      <path fill="currentColor" d="M2 23.5a10 9 0 0 1 20 0z" />
+    }
+    @case ('calendar') {
+      <path fill="currentColor" d="M5 3h1.5V1.5h2V3h7V1.5h2V3H19a2 2 0 0 1 2 2v5.2a7 7 0 0 0-2-.9V8H5v11h4.3c.2.7.5 1.4.9 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+      <circle fill="none" stroke="currentColor" stroke-width="2" cx="16.5" cy="17.5" r="5.2" />
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M16.5 15v2.7l2 1.5" />
+    }
+    @case ('dumbbell') {
+      <g fill="currentColor" transform="rotate(-45 12 12)">
+        <rect x="7" y="10.6" width="10" height="2.8" rx="1" />
+        <rect x="3.4" y="6" width="2.4" height="12" rx="1.2" />
+        <rect x="0.4" y="7.5" width="2.2" height="9" rx="1.1" />
+        <rect x="18.2" y="6" width="2.4" height="12" rx="1.2" />
+        <rect x="21.4" y="7.5" width="2.2" height="9" rx="1.1" />
+      </g>
+    }
+  }
+</svg>
