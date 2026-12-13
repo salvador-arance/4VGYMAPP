@@ -50,6 +50,7 @@ export class MonitorForm {
   guardar() {
     if (this.monitorForm.invalid) {
       this.monitorForm.markAllAsTouched();
+      return;
     }
 
     let name = this.monitorForm.value.name!;

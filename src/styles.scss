@@ -39,3 +39,75 @@ body {
     cursor: default;
   }
 }
+
+/* PopUps (formulario de monitor y de actividad) */
+.popup-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.popup {
+  width: 938px;
+  background: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: 4px;
+  padding: 60px 0;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.campo {
+  width: 529px;
+  height: 58px;
+  padding: 0 50px;
+  border: none;
+  border-radius: 10px;
+  background: var(--gray);
+  font-family: inherit;
+  font-size: 28px;
+  color: #000;
+
+  &::placeholder {
+    color: #000;
+  }
+
+  &.ng-invalid.ng-touched {
+    outline: 2px solid var(--red);
+  }
+}
+
+.botones {
+  display: flex;
+  gap: 68px;
+  margin-top: 50px;
+}
+
+.btn-rojo {
+  width: 259px;
+  height: 53px;
+  border: none;
+  border-radius: 18px;
+  background: var(--red);
+  color: #fff;
+  font-family: inherit;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.error {
+  margin-top: 20px;
+  color: var(--red);
+  font-size: 18px;
+}
