@@ -1,0 +1,29 @@
+<div class="pagina">
+  <div class="arriba">
+    <div class="buscador">
+      <app-icon name="search" [size]="34" />
+      <input type="text" #buscador (input)="buscar(buscador.value)" />
+    </div>
+    <button class="icon-btn nuevo">
+      <app-icon name="plus" [size]="130" />
+    </button>
+  </div>
+
+  <div class="carrusel">
+    <button class="icon-btn" (click)="anterior()">
+      <app-icon name="prev" [size]="60" />
+    </button>
+
+    <div class="cards">
+      @for (monitor of monitoresVisibles(); track monitor.id) {
+        <app-monitor-card [monitor]="monitor" />
+      } @empty {
+        <p class="vacio">No hay monitores</p>
+      }
+    </div>
+
+    <button class="icon-btn" (click)="siguiente()">
+      <app-icon name="next" [size]="60" />
+    </button>
+  </div>
+</div>
