@@ -1,0 +1,13 @@
+<div class="card">
+  <button class="icon-btn papelera" (click)="pulsarBorrar()">
+    <app-icon name="trash" [size]="36" />
+  </button>
+  <button class="icon-btn lapiz" (click)="pulsarEditar()">
+    <app-icon name="edit" [size]="36" />
+  </button>
+
+  <app-icon class="persona" name="person" [size]="92" />
+  <p class="nombre">{{ monitor().name }}</p>
+  <p>{{ monitor().email }}</p>
+  <p>{{ monitor().phone }}</p>
+</div>
