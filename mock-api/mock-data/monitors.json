@@ -26,5 +26,19 @@
     "email": "carlos.sanz@4vgym.test",
     "phone": "600777888",
     "photo": "https://i.pravatar.cc/150?img=15"
+  },
+  {
+    "id": 5,
+    "name": "Lucía Domínguez",
+    "email": "lucia.dominguez@4vgym.test",
+    "phone": "600999000",
+    "photo": ""
+  },
+  {
+    "id": 6,
+    "name": "Joaquín Rodríguez",
+    "email": "joaquin.rodriguez@4vgym.test",
+    "phone": "600121314",
+    "photo": ""
   }
 ]
