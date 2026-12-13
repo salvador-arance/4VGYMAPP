@@ -1,59 +1,81 @@
-# 4VGYM
+# 4V GYM
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+Aplicación en Angular para gestionar las actividades y los monitores del gimnasio 4V GYM.
+Está pensada para tablet/portátil y sigue el diseño de Figma que nos dieron.
 
-## Development server
+## Entorno de desarrollo
 
-To start a local development server, run:
+- Node.js 22 o superior
+- Angular CLI 22
+- Visual Studio Code (con la extensión Angular Language Service)
+- La mock-api de la carpeta `mock-api` (Express), que simula el backend del `openapi_4vGYM.yaml`
 
-```bash
-ng serve
-```
+## Cómo arrancarlo
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Primero la mock-api (se queda en http://localhost:3000):
 
 ```bash
-ng generate component component-name
+cd mock-api
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Y en otra terminal, la app (http://localhost:4200):
 
 ```bash
-ng generate --help
+npm install
+npm start
 ```
 
-## Building
+La mock-api guarda los datos en memoria, así que al reiniciarla vuelven a estar los de `mock-api/mock-data`.
 
-To build the project run:
+## Qué hace
 
-```bash
-ng build
+**Actividades**
+- Se elige el día con el calendario (botón Apply) o con las flechas « » para ir al día anterior o siguiente.
+- Cada día tiene 3 bloques fijos: 10:00-11:30, 13:30-15:00 y 17:30-19:00.
+- Si un bloque está libre sale en verde (FREE) y con el + se puede añadir una actividad.
+- Las actividades se pueden editar (lápiz) y borrar (papelera).
+- En el formulario salen tantos selectores de monitor como pida el tipo de actividad (BodyPump 2, Spinning 1...).
+
+**Monitores**
+- Carrusel que enseña 3 monitores y se mueve con « ».
+- Buscador por nombre.
+- Crear (+), editar (lápiz) y borrar (papelera) monitores.
+- Si un monitor tiene actividades asignadas no se puede borrar (la API devuelve el error 13 y se avisa con un mensaje).
+
+## Diagrama de componentes
+
+```mermaid
+graph TD
+    App --> Header
+    App --> NavBar
+    App --> ActivitiesPage
+    App --> MonitorsPage
+
+    ActivitiesPage --> Calendar
+    ActivitiesPage --> ActivityCard
+    ActivitiesPage --> ActivityForm
+
+    MonitorsPage --> MonitorCard
+    MonitorsPage --> MonitorForm
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- `App` tiene la cabecera, la barra de abajo y el `router-outlet`, donde se cargan las dos páginas (`/actividades` y `/monitores`).
+- `Icon` no sale en el diagrama porque lo usan casi todos: tiene todos los iconos SVG del diseño.
+- Los componentes hijos reciben los datos con `input()` y avisan al padre con `output()`. Las páginas son las que llaman a los servicios.
 
-## Running unit tests
+Servicios (carpeta `services`), uno por cada recurso de la API:
+- `ActivityService`: `/activities`
+- `MonitorService`: `/monitors`
+- `ActivityTypeService`: `/activity-types`
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Modelos (carpeta `models`): `ActivityModel`, `ActivityNewModel`, `ActivityTypeModel` y `MonitorModel`, sacados de los schemas del yaml.
 
-```bash
-ng test
-```
+## Para seguir desarrollando
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Los componentes se crean con `npx ng generate component nombre --skip-tests`.
+- La URL de la API está en `API_URL`, en `src/app/app.config.ts`.
+- Los colores y las fuentes están como variables en `src/styles.scss`.
+- Los iconos de cada tipo de actividad están en `public/icons` con el nombre del tipo en minúsculas (`spinning.svg`, `pilates.svg`...). Si se añade un tipo nuevo hay que poner su icono ahí.
+- Cosas que faltan: subir la foto del monitor (el campo `photo` ya existe pero no se usa).
