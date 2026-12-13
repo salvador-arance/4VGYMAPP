@@ -4,7 +4,7 @@
       <app-icon name="search" [size]="34" />
       <input type="text" #buscador (input)="buscar(buscador.value)" />
     </div>
-    <button class="icon-btn nuevo">
+    <button class="icon-btn nuevo" (click)="nuevoMonitor()">
       <app-icon name="plus" [size]="130" />
     </button>
   </div>
@@ -16,7 +16,7 @@
 
     <div class="cards">
       @for (monitor of monitoresVisibles(); track monitor.id) {
-        <app-monitor-card [monitor]="monitor" />
+        <app-monitor-card [monitor]="monitor" (editar)="editarMonitor($event)" (borrar)="borrarMonitor($event)" />
       } @empty {
         <p class="vacio">No hay monitores</p>
       }
@@ -27,3 +27,7 @@
     </button>
   </div>
 </div>
+
+@if (mostrarFormulario()) {
+  <app-monitor-form [monitor]="monitorEditando()" (cerrar)="cerrarFormulario()" />
+}
