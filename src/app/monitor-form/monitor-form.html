@@ -1,0 +1,41 @@
+<div class="popup-fondo">
+  <div class="popup">
+    <form [formGroup]="monitorForm" (ngSubmit)="guardar()">
+      <div class="foto">
+        <app-icon name="person" [size]="150" />
+        <span class="mas">+</span>
+      </div>
+
+      <input class="campo" formControlName="name" placeholder="Nombre" />
+      @if (name?.invalid && name?.touched) {
+        <div class="error">El nombre es obligatorio</div>
+      }
+
+      <input class="campo" type="email" formControlName="email" placeholder="Email" />
+      @if (email?.invalid && email?.touched) {
+        <div class="error">
+          @if (email?.hasError('required')) {
+            El email es obligatorio
+          }
+          @if (email?.hasError('email')) {
+            El formato del email no es válido
+          }
+        </div>
+      }
+
+      <input class="campo" formControlName="phone" placeholder="Telefono" />
+      @if (phone?.invalid && phone?.touched) {
+        <div class="error">El teléfono es obligatorio</div>
+      }
+
+      @if (errorApi()) {
+        <div class="error">{{ errorApi() }}</div>
+      }
+
+      <div class="botones">
+        <button type="submit" class="btn-rojo">ACEPTAR</button>
+        <button type="button" class="btn-rojo" (click)="cancelar()">CANCELAR</button>
+      </div>
+    </form>
+  </div>
+</div>
