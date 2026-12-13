@@ -1,0 +1,32 @@
+.pagina {
+  min-height: 100%;
+  display: flex;
+  background: var(--bg-light);
+}
+
+.izquierda {
+  width: 390px;
+  padding: 28px 0 0 27px;
+}
+
+.dia {
+  padding: 50px 0 40px;
+}
+
+.cabecera-dia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 720px;
+
+  span {
+    font-family: var(--font-mono);
+    font-size: 48px;
+    color: var(--gray-dark);
+  }
+}
+
+.bloques {
+  margin-top: 36px;
+  margin-left: 10px;
+}

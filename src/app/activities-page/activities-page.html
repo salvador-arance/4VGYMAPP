@@ -1,0 +1,25 @@
+<div class="pagina">
+  <div class="izquierda">
+  </div>
+
+  <div class="dia">
+    <div class="cabecera-dia">
+      <button class="icon-btn" (click)="diaAnterior()">
+        <app-icon name="prev" [size]="56" />
+      </button>
+      <span>{{ fecha().getDate() }} {{ meses[fecha().getMonth()] }} {{ fecha().getFullYear() }}</span>
+      <button class="icon-btn" (click)="diaSiguiente()">
+        <app-icon name="next" [size]="56" />
+      </button>
+    </div>
+
+    <div class="bloques">
+      @for (bloque of bloques; track bloque.inicio) {
+        <app-activity-card
+          [inicio]="bloque.inicio"
+          [fin]="bloque.fin"
+          [actividad]="buscarActividad(bloque.inicio)" />
+      }
+    </div>
+  </div>
+</div>
