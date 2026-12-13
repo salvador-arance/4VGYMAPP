@@ -1,0 +1,25 @@
+header {
+  position: relative;
+  height: 180px;
+  background: var(--gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  position: absolute;
+  left: 60px;
+  top: 15px;
+  color: var(--red);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 96px;
+  letter-spacing: 4px;
+  color: var(--red);
+  white-space: pre;
+}
