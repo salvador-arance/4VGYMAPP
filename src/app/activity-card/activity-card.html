@@ -1,0 +1,35 @@
+<div class="bloque">
+  <div class="horas">
+    <span>{{ inicio() }}</span>
+    <span>{{ fin() }}</span>
+  </div>
+
+  @if (actividad(); as act) {
+    <div class="card ocupado">
+      <div class="monitores">
+        @for (monitor of act.monitors; track monitor.id) {
+          <div class="monitor">
+            <app-icon name="person" [size]="70" />
+            <span>{{ monitor.name }}</span>
+          </div>
+        }
+      </div>
+      <img class="tipo" [src]="rutaIcono(act)" [alt]="act.activity_type.name" />
+      <div class="acciones">
+        <button class="icon-btn" (click)="borrar.emit(act)">
+          <app-icon name="trash" [size]="36" />
+        </button>
+        <button class="icon-btn" (click)="editar.emit(act)">
+          <app-icon name="edit" [size]="36" />
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="card libre">
+      <span>FREE</span>
+      <button class="icon-btn mas" (click)="anadir.emit()">
+        <app-icon name="plus" [size]="58" />
+      </button>
+    </div>
+  }
+</div>

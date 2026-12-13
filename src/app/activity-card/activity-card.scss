@@ -1,0 +1,75 @@
+.bloque {
+  display: flex;
+}
+
+.horas {
+  width: 114px;
+  display: flex;
+  flex-direction: column;
+  padding-top: 40px;
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.card {
+  position: relative;
+  width: 568px;
+  height: 168px;
+  display: flex;
+  align-items: center;
+}
+
+.ocupado {
+  background: var(--gray);
+  padding: 0 70px 0 6px;
+}
+
+.monitores {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+  gap: 16px;
+}
+
+.monitor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--red);
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.tipo {
+  width: 100px;
+  height: 100px;
+  margin-right: 30px;
+}
+
+.acciones {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.libre {
+  background: var(--green);
+  justify-content: center;
+
+  span {
+    color: #fff;
+    font-weight: 700;
+    font-size: 36px;
+  }
+}
+
+.mas {
+  position: absolute;
+  right: 20px;
+  top: 18px;
+}

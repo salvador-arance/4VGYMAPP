@@ -1,5 +1,6 @@
 <div class="pagina">
   <div class="izquierda">
+    <app-calendar [fecha]="fecha()" (aplicar)="cambiarFecha($event)" />
   </div>
 
   <div class="dia">
@@ -18,8 +19,20 @@
         <app-activity-card
           [inicio]="bloque.inicio"
           [fin]="bloque.fin"
-          [actividad]="buscarActividad(bloque.inicio)" />
+          [actividad]="buscarActividad(bloque.inicio)"
+          (anadir)="nuevaActividad(bloque)"
+          (editar)="editarActividad(bloque, $event)"
+          (borrar)="borrarActividad($event)" />
       }
     </div>
   </div>
 </div>
+
+@if (mostrarFormulario()) {
+  <app-activity-form
+    [fecha]="fecha()"
+    [inicio]="bloqueElegido().inicio"
+    [fin]="bloqueElegido().fin"
+    [actividad]="actividadEditando()"
+    (cerrar)="cerrarFormulario()" />
+}

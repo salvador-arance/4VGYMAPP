@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-export type IconName = 'calendar' | 'trash' | 'edit' | 'plus' | 'prev' | 'next' | 'search' | 'person' | 'dumbbell';
+export type IconName = 'arrows' | 'calendar' | 'trash' | 'edit' | 'plus' | 'prev' | 'next' | 'search' | 'person' | 'dumbbell';
 
 @Component({
   imports: [],

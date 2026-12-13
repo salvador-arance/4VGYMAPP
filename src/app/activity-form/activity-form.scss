@@ -1,0 +1,22 @@
+.selector {
+  position: relative;
+  margin-bottom: 34px;
+
+  select {
+    appearance: none;
+    cursor: pointer;
+  }
+}
+
+.tipo {
+  margin-bottom: 56px;
+}
+
+// las flechas rojas del diseño van encima del select
+.flechas {
+  position: absolute;
+  right: 26px;
+  top: 12px;
+  color: var(--red);
+  pointer-events: none;
+}

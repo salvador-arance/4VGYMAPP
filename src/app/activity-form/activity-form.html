@@ -1,0 +1,47 @@
+<div class="popup-fondo">
+  <div class="popup">
+    <form [formGroup]="activityForm" (ngSubmit)="guardar()">
+
+      <div class="selector tipo">
+        <select class="campo" formControlName="tipo">
+          <option value="" disabled>Tipo Actividad</option>
+          @for (tipo of listarTipos(); track tipo.id) {
+            <option [value]="tipo.id">{{ tipo.name }}</option>
+          }
+        </select>
+        <app-icon class="flechas" name="arrows" [size]="34" />
+      </div>
+
+      <div class="selector">
+        <select class="campo" formControlName="monitor1">
+          <option value="" disabled>Monitor 1</option>
+          @for (monitor of listarMonitores(); track monitor.id) {
+            <option [value]="monitor.id">{{ monitor.name }}</option>
+          }
+        </select>
+        <app-icon class="flechas" name="arrows" [size]="34" />
+      </div>
+
+      @if (numeroMonitores() == 2) {
+        <div class="selector">
+          <select class="campo" formControlName="monitor2">
+            <option value="" disabled>Monitor 2</option>
+            @for (monitor of listarMonitores(); track monitor.id) {
+              <option [value]="monitor.id">{{ monitor.name }}</option>
+            }
+          </select>
+          <app-icon class="flechas" name="arrows" [size]="34" />
+        </div>
+      }
+
+      @if (error()) {
+        <div class="error">{{ error() }}</div>
+      }
+
+      <div class="botones">
+        <button type="submit" class="btn-rojo">ACEPTAR</button>
+        <button type="button" class="btn-rojo" (click)="cancelar()">CANCELAR</button>
+      </div>
+    </form>
+  </div>
+</div>
